@@ -36,7 +36,7 @@
 
 ### 涉及源码
 
-> https://github.com/MightyPirates/OpenComputers/blob/master-MC1.7.10/src/main/scala/li/cil/oc/integration/appeng/NetworkControl.scala l85-96
+> https://github.com/MightyPirates/OpenComputers/blob/master-MC1.7.10/src/main/scala/li/cil/oc/integration/appeng/NetworkControl.scala#L85-L96
 
 ```scala
   @Callback(doc = "function():table -- Get a list of tables representing the available CPUs in the network.")
