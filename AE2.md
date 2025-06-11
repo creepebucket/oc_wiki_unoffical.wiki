@@ -90,7 +90,7 @@
 
 ### 示例响应
 
-![图片.png](attachment:a0e069dc-72ab-4ac6-bde7-cb9f11264041:图片.png)
+![图片](https://github.com/user-attachments/assets/e718c5b1-6869-400a-8c4c-d4b4dbe7ad82)
 
 ### 涉及源码
 
