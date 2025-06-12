@@ -222,7 +222,10 @@ object ConverterItemStack extends api.driver.Converter {
 ## getItemsInNetwork([filter])
 
 > function([filter:table]):table -- 获取网络中存储的所有物品
-> 
+
+*PS: 能获取可合成物品(即使其数量为0)*
+
+**警告**: 如果你尝试通过本接口获取你基地主网中存储的所有物品, 那么你的电脑内存会**爆掉**! 两条T3.5内存也不行!!
 
 ### 函数io描述
 
@@ -243,6 +246,7 @@ object ConverterItemStack extends api.driver.Converter {
     hasTag = boolean,        -- 是否有NBT标签
     isCraftable = boolean,   -- 是否可合成
     maxDamage = number       -- 最大损伤值
+    -- 这里的输出应该是一个ItemStack, 完整定义见getCraftables()
   }
 }
 
@@ -250,32 +254,22 @@ object ConverterItemStack extends api.driver.Converter {
 
 ### 示例响应
 
-```lua
-{
-  {
-    name = "minecraft:iron_ingot",
-    label = "铁锭",
-    size = 640,
-    maxSize = 64,
-    damage = 0,
-    hasTag = false,
-    isCraftable = true,
-    maxDamage = 0
-  },
-  {
-    name = "minecraft:diamond",
-    label = "钻石",
-    size = 32,
-    maxSize = 64,
-    damage = 0,
-    hasTag = false,
-    isCraftable = false,
-    maxDamage = 0
-  }
-}
-
-```
+![图片](https://github.com/user-attachments/assets/632a1c06-6164-4848-8020-f45e9859739b)
+![图片](https://github.com/user-attachments/assets/f3f19daf-a7e7-47dc-8c23-dfc2694e5d51)
 
 ### 涉及源码
 
-> https://github.com/MightyPirates/OpenComputers/blob/master-MC1.7.10/src/main/scala/li/cil/oc/integration/appeng/NetworkControl.scala#L107-L116
+> https://github.com/MightyPirates/OpenComputers/blob/master-MC1.7.10/src/main/scala/li/cil/oc/integration/appeng/NetworkControl.scala#L108-L117  
+
+```scala
+@Callback(doc = "function([filter:table]):table -- Get a list of the stored items in the network.")
+  def getItemsInNetwork(context: Context, args: Arguments): Array[AnyRef] = {
+    val filter = args.optTable(0, Map.empty[AnyRef, AnyRef]).collect {
+      case (key: String, value: AnyRef) => (key, value)
+    }
+    result(allItems
+      .map(convert)
+      .filter(hash => matches(hash, filter))
+      .toArray)
+  }
+```
