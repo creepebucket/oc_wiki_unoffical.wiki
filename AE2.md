@@ -218,3 +218,64 @@ object ConverterItemStack extends api.driver.Converter {
     }
 } 
 ```
+
+## getItemsInNetwork([filter])
+
+> function([filter:table]):table -- 获取网络中存储的所有物品
+> 
+
+### 函数io描述
+
+### 输入
+
+- `filter` (可选, table): 物品过滤器，格式同getCraftables
+
+### 输出
+
+```lua
+{
+  {
+    name = string,           -- 物品名称（如 "minecraft:iron_ingot"）
+    label = string,          -- 物品显示名称
+    size = number,           -- 物品数量
+    maxSize = number,        -- 最大堆叠数量
+    damage = number,         -- 物品损伤值
+    hasTag = boolean,        -- 是否有NBT标签
+    isCraftable = boolean,   -- 是否可合成
+    maxDamage = number       -- 最大损伤值
+  }
+}
+
+```
+
+### 示例响应
+
+```lua
+{
+  {
+    name = "minecraft:iron_ingot",
+    label = "铁锭",
+    size = 640,
+    maxSize = 64,
+    damage = 0,
+    hasTag = false,
+    isCraftable = true,
+    maxDamage = 0
+  },
+  {
+    name = "minecraft:diamond",
+    label = "钻石",
+    size = 32,
+    maxSize = 64,
+    damage = 0,
+    hasTag = false,
+    isCraftable = false,
+    maxDamage = 0
+  }
+}
+
+```
+
+### 涉及源码
+
+> https://github.com/MightyPirates/OpenComputers/blob/master-MC1.7.10/src/main/scala/li/cil/oc/integration/appeng/NetworkControl.scala#L107-L116
