@@ -36,6 +36,8 @@
 
 [](https://github.com/user-attachments/assets/b54ecb1c-2856-452f-9db5-685053e4efb7)
 
+<details>
+<summary>点击查看详细源码</summary>
 ### 涉及源码
 
 > https://github.com/MightyPirates/OpenComputers/blob/master-MC1.7.10/src/main/scala/li/cil/oc/integration/appeng/NetworkControl.scala#L85-L96
@@ -56,6 +58,8 @@
   }
 
 ```
+
+</details>
 
 ## getCraftables([filter])
 
@@ -91,6 +95,9 @@
 ### 示例响应
 
 ![图片](https://github.com/user-attachments/assets/e718c5b1-6869-400a-8c4c-d4b4dbe7ad82)
+
+<details>
+<summary>点击查看详细源码</summary>
 
 ### 涉及源码
 
@@ -219,6 +226,8 @@ object ConverterItemStack extends api.driver.Converter {
 } 
 ```
 
+</details>
+
 ## getItemsInNetwork([filter])
 
 > function([filter:table]):table -- 获取网络中存储的所有物品
@@ -257,6 +266,9 @@ object ConverterItemStack extends api.driver.Converter {
 ![图片](https://github.com/user-attachments/assets/632a1c06-6164-4848-8020-f45e9859739b)
 ![图片](https://github.com/user-attachments/assets/f3f19daf-a7e7-47dc-8c23-dfc2694e5d51)
 
+<details>
+<summary>点击查看详细源码</summary>
+
 ### 涉及源码
 
 > https://github.com/MightyPirates/OpenComputers/blob/master-MC1.7.10/src/main/scala/li/cil/oc/integration/appeng/NetworkControl.scala#L108-L117  
@@ -274,68 +286,4 @@ object ConverterItemStack extends api.driver.Converter {
   }
 ```
 
-<style>
-  .custom-box {
-    padding: 12px 16px;
-    margin: 16px 0;
-    border-radius: 6px;
-    border-left: 4px solid;
-  }
-  .warning-box {
-    background-color: rgba(231, 76, 60, 0.1);
-    border-color: #e74c3c;
-  }
-  .info-box {
-    background-color: rgba(52, 152, 219, 0.1);
-    border-color: #3498db;
-  }
-  .tip-box {
-    background-color: rgba(46, 204, 113, 0.1);
-    border-color: #2ecc71;
-  }
-  .box-title {
-    display: flex;
-    align-items: center;
-    font-weight: 600;
-    margin-bottom: 8px;
-  }
-  .box-title svg {
-    margin-right: 8px;
-  }
-</style>
-
-<!-- 警告框 -->
-<div class="custom-box warning-box">
-  <div class="box-title">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="#e74c3c">
-      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
-    </svg>
-    <span style="color:#e74c3c">严重警告</span>
-  </div>
-  <p>在大型网络中使用无过滤查询将导致<strong>内存溢出崩溃</strong>！</p>
-  <p><strong>解决方案：</strong>始终通过 <code>filter</code> 分页查询（如 <code>{size = {min=1}}</code> 过滤空物品）。</p>
-</div>
-
-<!-- 信息框 -->
-<div class="custom-box info-box">
-  <div class="box-title">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="#3498db">
-      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
-    </svg>
-    <span style="color:#3498db">重要信息</span>
-  </div>
-  <p>此函数返回的 <code>Craftable</code> 对象用于发起合成请求。</p>
-  <p>实际使用示例：<code>local craftable = component.me_controller.getCraftables()[1]</code></p>
-</div>
-
-<!-- 提示框 -->
-<div class="custom-box tip-box">
-  <div class="box-title">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="#2ecc71">
-      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-    </svg>
-    <span style="color:#2ecc71">最佳实践</span>
-  </div>
-  <p>使用 <code>getCpus()</code> 监控空闲CPU资源，可优化合成任务分配。</p>
-  <p>推荐搭配条件过滤：<code>component.me_controller.getCpus({busy = false})</code></p>
-</div>
+</details>
