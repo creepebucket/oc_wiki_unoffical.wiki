@@ -36,9 +36,10 @@
 
 [](https://github.com/user-attachments/assets/b54ecb1c-2856-452f-9db5-685053e4efb7)
 
+### 涉及源码
+
 <details>
 <summary>点击查看详细源码</summary>
-### 涉及源码
 
 > https://github.com/MightyPirates/OpenComputers/blob/master-MC1.7.10/src/main/scala/li/cil/oc/integration/appeng/NetworkControl.scala#L85-L96
 > 
@@ -96,10 +97,10 @@
 
 ![图片](https://github.com/user-attachments/assets/e718c5b1-6869-400a-8c4c-d4b4dbe7ad82)
 
+### 涉及源码
+
 <details>
 <summary>点击查看详细源码</summary>
-
-### 涉及源码
 
 **主要逻辑** 
 
@@ -266,10 +267,10 @@ object ConverterItemStack extends api.driver.Converter {
 ![图片](https://github.com/user-attachments/assets/632a1c06-6164-4848-8020-f45e9859739b)
 ![图片](https://github.com/user-attachments/assets/f3f19daf-a7e7-47dc-8c23-dfc2694e5d51)
 
+### 涉及源码
+
 <details>
 <summary>点击查看详细源码</summary>
-
-### 涉及源码
 
 > https://github.com/MightyPirates/OpenComputers/blob/master-MC1.7.10/src/main/scala/li/cil/oc/integration/appeng/NetworkControl.scala#L108-L117  
 
