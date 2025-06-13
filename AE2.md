@@ -69,7 +69,7 @@
 
 ### 函数io描述
 
-### 输入
+### 输入enComputers/blob/master-MC1.7.10/src/main/scala/li/cil/oc/integration/vanilla/ConverterFluidStack.scala
 
 - `filter` (可选, table): 物品过滤器
     
@@ -292,7 +292,8 @@ object ConverterItemStack extends api.driver.Converter {
 ## getFluidsInNetwork()
 
 > function():table -- 获取网络中存储的所有流体
-> 
+
+**注意**: 此函数没有filter参数, 所以使用时请小心内存
 
 ### 函数io描述
 
