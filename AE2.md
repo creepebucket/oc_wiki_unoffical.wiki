@@ -69,7 +69,7 @@
 
 ### 函数io描述
 
-### 输入enComputers/blob/master-MC1.7.10/src/main/scala/li/cil/oc/integration/vanilla/ConverterFluidStack.scala
+### 输入
 
 - `filter` (可选, table): 物品过滤器
     
