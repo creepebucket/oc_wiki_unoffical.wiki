@@ -288,3 +288,73 @@ object ConverterItemStack extends api.driver.Converter {
 ```
 
 </details>
+
+## getFluidsInNetwork()
+
+> function():table -- 获取网络中存储的所有流体
+> 
+
+### 函数io描述
+
+### 输入
+
+无
+
+### 输出
+
+```lua
+{
+  {
+    name = string,    -- 流体名称
+    amount = number,  -- 流体数量(mB)
+    label = string    -- 流体显示名称
+    ...这是一个FluidStack对象, 具体定义见下
+  }
+}
+
+```
+
+### 示例响应
+
+![图片](https://github.com/user-attachments/assets/f32b63fb-f622-4e2d-ba12-268e780dee60)
+
+### 涉及源码
+
+<details>
+<summary>点击查看详细源码</summary>
+
+> https://github.com/MightyPirates/OpenComputers/blob/master-MC1.7.10/src/main/scala/li/cil/oc/integration/appeng/NetworkControl.scala#L141-L145
+
+```scala
+  @Callback(doc = "function():table -- Get a list of the stored fluids in the network.")
+  def getFluidsInNetwork(context: Context, args: Arguments): Array[AnyRef] =
+    result(tile.getProxy.getStorage.getFluidInventory.getStorageList.filter(stack =>
+      !Mods.ExtraCells.isAvailable || ECUtil.canSeeFluidInNetwork(stack)).
+      map(_.getFluidStack).toArray)
+```
+
+**fluidStack完整定义**
+
+> https://github.com/MightyPirates/OpenComputers/blob/master-MC1.7.10/src/main/scala/li/cil/oc/integration/vanilla/ConverterFluidStack.scala#L10-L26
+
+```scala
+object ConverterFluidStack extends api.driver.Converter {
+  override def convert(value: scala.Any, output: util.Map[AnyRef, AnyRef]) =
+    value match {
+      case stack: net.minecraftforge.fluids.FluidStack =>
+        if (Settings.get.insertIdsInConverters) {
+          output += "id" -> Int.box(stack.getFluid.getID)
+        }
+        output += "amount" -> Int.box(stack.amount)
+        output += "hasTag" -> Boolean.box(stack.tag != null)
+        val fluid = stack.getFluid
+        if (fluid != null) {
+          output += "name" -> fluid.getName
+          output += "label" -> fluid.getLocalizedName(stack)
+        }
+      case _ =>
+    }
+}
+```
+
+</details>
