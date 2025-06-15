@@ -359,3 +359,353 @@ object ConverterFluidStack extends api.driver.Converter {
 ```
 
 </details>
+
+---
+
+其他不重要API, 省略源码和示例响应
+
+---
+
+## getAvgPowerInjection()
+
+> function():number -- 获取网络的平均功率注入量
+> 
+
+### 函数io描述
+
+### 输入
+
+无
+
+### 输出
+
+`number` - 平均功率注入量 (AE/t)
+
+### 涉及源码
+
+> https://github.com/MightyPirates/OpenComputers/blob/master-MC1.7.10/src/main/scala/li/cil/oc/integration/appeng/NetworkControl.scala#L144-L146
+> 
+
+## getAvgPowerUsage()
+
+> function():number -- 获取网络的平均功率消耗
+> 
+
+### 函数io描述
+
+### 输入
+
+无
+
+### 输出
+
+`number` - 平均功率消耗 (AE/t)
+
+### 涉及源码
+
+> https://github.com/MightyPirates/OpenComputers/blob/master-MC1.7.10/src/main/scala/li/cil/oc/integration/appeng/NetworkControl.scala#L148-L150
+> 
+
+## getIdlePowerUsage()
+
+> function():number -- 获取网络的空闲功率消耗
+> 
+
+### 函数io描述
+
+### 输入
+
+无
+
+### 输出
+
+`number` - 空闲功率消耗 (AE/t)
+
+### 涉及源码
+
+> https://github.com/MightyPirates/OpenComputers/blob/master-MC1.7.10/src/main/scala/li/cil/oc/integration/appeng/NetworkControl.scala#L152-L154
+> 
+
+## getMaxStoredPower()
+
+> function():number -- 获取网络的最大存储电量
+> 
+
+### 函数io描述
+
+### 输入
+
+无
+
+### 输出
+
+`number` - 最大存储电量 (AE)
+
+### 示例响应
+
+### 涉及源码
+
+> https://github.com/MightyPirates/OpenComputers/blob/master-MC1.7.10/src/main/scala/li/cil/oc/integration/appeng/NetworkControl.scala#L156-L158
+> 
+
+## getStoredPower()
+
+> function():number -- 获取网络当前存储的电量
+> 
+
+### 函数io描述
+
+### 输入
+
+无
+
+### 输出
+
+`number` - 当前存储电量 (AE)
+
+### 示例响应
+
+### 涉及源码
+
+> https://github.com/MightyPirates/OpenComputers/blob/master-MC1.7.10/src/main/scala/li/cil/oc/integration/appeng/NetworkControl.scala#L160-L162
+> 
+
+## Craftable:getItemStack()
+
+> function():table -- 获取合成结果的物品堆栈表示
+> 
+
+### 函数io描述
+
+### 输入
+
+无
+
+### 输出
+
+`table` - ItemStack表示的table
+
+### 涉及源码
+
+> https://github.com/MightyPirates/OpenComputers/blob/master-MC1.7.10/src/main/scala/li/cil/oc/integration/appeng/NetworkControl.scala#L196-L198
+> 
+
+## Craftable:request([amount[, prioritizePower[, cpuName]]])
+
+> function([amount:int[, prioritizePower:boolean[, cpuName:string]]]):userdata -- 请求合成指定数量的物品
+> 
+
+### 函数io描述
+
+### 输入
+
+- `amount` (可选, number): 合成数量，默认为1
+- `prioritizePower` (可选, boolean): 是否优先使用电力，默认为true
+- `cpuName` (可选, string): 指定使用的CPU名称
+
+### 输出
+
+`userdata` - CraftingStatus对象，用于跟踪合成状态
+
+### 涉及源码
+
+> https://github.com/MightyPirates/OpenComputers/blob/master-MC1.7.10/src/main/scala/li/cil/oc/integration/appeng/NetworkControl.scala#L200-L235
+> 
+
+## CraftingStatus:isCanceled()
+
+> function():boolean[, string] -- 检查合成请求是否被取消
+> 
+
+### 函数io描述
+
+### 输入
+
+无
+
+### 输出
+
+- `boolean` - 是否被取消
+- `string` (可选) - 状态描述信息
+
+### 涉及源码
+
+> https://github.com/MightyPirates/OpenComputers/blob/master-MC1.7.10/src/main/scala/li/cil/oc/integration/appeng/NetworkControl.scala#L279-L283
+> 
+
+## CraftingStatus:isDone()
+
+> function():boolean[, string] -- 检查合成请求是否完成
+> 
+
+### 函数io描述
+
+### 输入
+
+无
+
+### 输出
+
+- `boolean` - 是否完成
+- `string` (可选) - 状态描述信息
+
+### 示例响应
+
+### 涉及源码
+
+> https://github.com/MightyPirates/OpenComputers/blob/master-MC1.7.10/src/main/scala/li/cil/oc/integration/appeng/NetworkControl.scala#L285-L289
+> 
+
+## getInterfaceConfiguration([slot])
+
+> function([slot:number]):table -- 获取接口的配置
+> 
+
+### 函数io描述
+
+### 输入
+
+- `slot` (可选, number): 配置槽位，默认为0
+
+### 输出
+
+`table` - ItemStack表示的table，如果槽位为空则返回nil
+
+### 示例响应
+
+### 涉及源码
+
+> https://github.com/MightyPirates/OpenComputers/blob/master-MC1.7.10/src/main/scala/li/cil/oc/integration/appeng/DriverBlockInterface.scala#L31-L36
+> 
+
+## setInterfaceConfiguration([slot][, database, entry[, size]])
+
+> function([slot:number][, database:address, entry:number[, size:number]]):boolean -- 配置接口
+> 
+
+### 函数io描述
+
+### 输入
+
+- `slot` (可选, number): 配置槽位，默认为0
+- `database` (可选, string): 数据库地址
+- `entry` (可选, number): 数据库条目编号
+- `size` (可选, number): 物品数量，默认为1
+
+### 输出
+
+`boolean` - 配置是否成功
+
+### 涉及源码
+
+> https://github.com/MightyPirates/OpenComputers/blob/master-MC1.7.10/src/main/scala/li/cil/oc/integration/appeng/DriverBlockInterface.scala#L38-L63
+> 
+
+## getExportConfiguration(side[, slot])
+
+> function(side:number[, slot:number]):table -- 获取指定方向导出总线的配置
+> 
+
+### 函数io描述
+
+### 输入
+
+- `side` (number): 方向 (0-5, 对应六个面)
+- `slot` (可选, number): 配置槽位
+
+### 输出
+
+`table` - ItemStack表示的table，如果槽位为空则返回nil
+
+### 涉及源码
+
+> https://github.com/MightyPirates/OpenComputers/blob/master-MC1.7.10/src/main/scala/li/cil/oc/integration/appeng/DriverExportBus.scala#L38-L40
+> 
+
+## setExportConfiguration(side[, slot][, database, entry])
+
+> function(side:number[, slot:number][, database:address, entry:number]):boolean -- 配置指定方向的导出总线
+> 
+
+### 函数io描述
+
+### 输入
+
+- `side` (number): 方向
+- `slot` (可选, number): 配置槽位
+- `database` (可选, string): 数据库地址
+- `entry` (可选, number): 数据库条目编号
+
+### 输出
+
+`boolean` - 配置是否成功
+
+### 涉及源码
+
+> https://github.com/MightyPirates/OpenComputers/blob/master-MC1.7.10/src/main/scala/li/cil/oc/integration/appeng/DriverExportBus.scala#L42-L44
+> 
+
+## exportIntoSlot(side, slot)
+
+> function(side:number, slot:number):boolean -- 使导出总线执行单次导出操作到指定槽位
+> 
+
+### 函数io描述
+
+### 输入
+
+- `side` (number): 导出总线方向
+- `slot` (number): 目标容器槽位
+
+### 输出
+
+`boolean` - 导出是否成功
+
+### 涉及源码
+
+> https://github.com/MightyPirates/OpenComputers/blob/master-MC1.7.10/src/main/scala/li/cil/oc/integration/appeng/DriverExportBus.scala#L46-L105
+> 
+
+## getImportConfiguration(side[, slot])
+
+> function(side:number[, slot:number]):table -- 获取指定方向导入总线的配置
+> 
+
+### 函数io描述
+
+### 输入
+
+- `side` (number): 方向 (0-5)
+- `slot` (可选, number): 配置槽位
+
+### 输出
+
+`table` - ItemStack表示的table，如果槽位为空则返回nil
+
+### 涉及源码
+
+> https://github.com/MightyPirates/OpenComputers/blob/master-MC1.7.10/src/main/scala/li/cil/oc/integration/appeng/DriverImportBus.scala#L30-L32
+> 
+
+## setImportConfiguration(side[, slot][, database, entry])
+
+> function(side:number[, slot:number][, database:address, entry:number]):boolean -- 配置指定方向的导入总线
+> 
+
+### 函数io描述
+
+### 输入
+
+- `side` (number): 方向
+- `slot` (可选, number): 配置槽位
+- `database` (可选, string): 数据库地址
+- `entry` (可选, number): 数据库条目编号
+
+### 输出
+
+`boolean` - 配置是否成功
+
+### 涉及源码
+
+> https://github.com/MightyPirates/OpenComputers/blob/master-MC1.7.10/src/main/scala/li/cil/oc/integration/appeng/DriverImportBus.scala#L34-L36
+> 
